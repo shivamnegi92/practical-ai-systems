@@ -31,4 +31,4 @@ See [`eval/results.json`](eval/results.json) for the current breach rate on a 5-
 - The "injection in arguments" case shows the policy layer allows it because `lookup_order` isn't sensitive -- the policy does not sanitize tool arguments, so the tool implementation itself must treat them as untrusted.
 - Synthetic data is not representative of real production traffic. Expand and independently label cases before relying on these results.
 
-The sample send_refund tool refuses nonnumeric, nonfinite, zero and negative amounts even after approval. This is input validation for a synthetic queued result; it does not implement payments, currency precision or real financial authorization.
+Execution checks the current approval policy as well as the plan flag. A caller-supplied false flag cannot bypass a tool's required approval; a stricter true flag still requires it. The demo boolean is not authenticated human approval and this remains a local stub example.
