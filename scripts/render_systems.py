@@ -53,6 +53,7 @@ def render_readme(readme: str, root: Path = ROOT) -> str:
     if end < start:
         raise ValueError("README systems markers are out of order")
 
+    systems = load_manifests(root)
     lines = [
         "",
         "Browse all 30 projects by increasing scope. You can skip ahead if you already know the basics.",
@@ -72,7 +73,7 @@ def render_readme(readme: str, root: Path = ROOT) -> str:
             "| System | Eval cases |",
             "|:--|--:|",
         ])
-        for name, info in SYSTEMS.items():
+        for name, info in systems.items():
             if info["level"] != level:
                 continue
             count, _metrics = _packet(root, name)
