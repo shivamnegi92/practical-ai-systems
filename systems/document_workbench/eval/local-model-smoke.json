@@ -1,0 +1,20 @@
+{
+  "kind": "invoice-model-proposal-v1",
+  "status": "unavailable",
+  "accepted": false,
+  "provenance": {
+    "engine": "local-openai-compatible-model-proposal",
+    "endpoint": "http://127.0.0.1:8187/v1",
+    "model": "reviewed-local-llama",
+    "offset_unit": "unicode-code-points"
+  },
+  "source": {
+    "name": "sample.txt",
+    "text": "Vendor: Example Goods\nInvoice No: INV-1\nDate: 2024-02-29\nSubtotal: $1,000.10\nTax: 0.20\nTotal: 1,000.30\n"
+  },
+  "fields": {},
+  "errors": [
+    "unavailable: invalid configuration, transport, completion, or source grounding"
+  ],
+  "review_required": "Never auto-accepted. Inspect source and use explicit human corrections in canonical state."
+}

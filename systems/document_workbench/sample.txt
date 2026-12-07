@@ -1,0 +1,6 @@
+Vendor: Example Goods
+Invoice No: INV-1
+Date: 2024-02-29
+Subtotal: $1,000.10
+Tax: 0.20
+Total: 1,000.30

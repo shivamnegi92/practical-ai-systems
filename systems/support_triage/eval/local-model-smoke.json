@@ -1,0 +1,24 @@
+{
+  "scope": "One actual direct main-thread MLX generation on existing local permitted Meta Llama-3.2-3B-Instruct weights. Not HTTP inference and not a quality benchmark.",
+  "ticket": "Refund request\nPlease refund the duplicate invoice payment.",
+  "max_tokens": 128,
+  "temperature": 0,
+  "seed": 0,
+  "raw_output": "{\"intent\": \"billing\", \"urgency\": \"low\"}",
+  "schema_valid": true,
+  "labels": {
+    "intent": "billing",
+    "urgency": "low"
+  },
+  "requires_review": true,
+  "generation_seconds": 1.851,
+  "weight_sha256": {
+    "model-00001-of-00002.safetensors": "13cbd6d16e927a0c5bad54102514e6e18b4a47b3a6eb911e39d678d328d19f55",
+    "model-00002-of-00002.safetensors": "7b770216613ac5c34d7c54bdff1fa616bc4e338a9d0b20af6303e48c295ee23c"
+  },
+  "runtime": {
+    "mlx": "0.32.4",
+    "mlx-lm": "0.31.1"
+  },
+  "downloads": false
+}

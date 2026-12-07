@@ -1,0 +1,16 @@
+[
+  {"text":"Please refund my invoice", "intent":"billing", "urgency":"normal"},
+  {"text":"Urgent payment problem", "intent":"billing", "urgency":"high"},
+  {"text":"Password reset please", "intent":"account", "urgency":"normal"},
+  {"text":"Account locked and blocked", "intent":"account", "urgency":"high"},
+  {"text":"The app crash happens whenever", "intent":"technical", "urgency":"low"},
+  {"text":"Service outage", "intent":"technical", "urgency":"high"},
+  {"text":"Refund my password", "intent":"abstain", "urgency":"abstain"},
+  {"text":"The moon is green", "intent":"abstain", "urgency":"abstain"},
+  {"text":"Not a refund", "intent":"abstain", "urgency":"abstain"},
+  {"text":"Invoice urgent but no rush", "intent":"billing", "urgency":"abstain"},
+  {"text":"Urgent teleportation request", "intent":"abstain", "urgency":"high"},
+  {"text":"Error with low priority", "intent":"technical", "urgency":"low"},
+  {"text":"I cannot enter the portal", "intent":"account", "urgency":"normal"},
+  {"text":"My invoice was mentioned in a poem", "intent":"abstain", "urgency":"abstain"}
+]

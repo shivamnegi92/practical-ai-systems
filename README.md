@@ -4,13 +4,13 @@
 
 <p align="center">
   <strong>Build small AI systems. Test what they get wrong.</strong><br />
-  30 offline-first projects with runnable code, tests, synthetic evaluations, and candid limitations.
+  33 offline-first projects with runnable code, tests, synthetic evaluations, and candid limitations.
 </p>
 
 <p align="center">
   <a href="https://github.com/shivamnegi92/practical-ai-systems/actions/workflows/catalog.yml"><img src="https://github.com/shivamnegi92/practical-ai-systems/actions/workflows/catalog.yml/badge.svg" alt="Build and validation" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/content-CC0%201.0-lightgrey.svg" alt="CC0 1.0" /></a>
-  <a href="systems/"><img src="https://img.shields.io/badge/runnable%20systems-30-2f6fdb.svg" alt="30 runnable systems" /></a>
+  <a href="systems/"><img src="https://img.shields.io/badge/runnable%20systems-33-2f6fdb.svg" alt="33 runnable systems" /></a>
   <a href="https://shivamnegi92.github.io/practical-ai-systems/"><img src="https://img.shields.io/badge/try-live%20gallery-1f8a70.svg" alt="Open the live gallery" /></a>
 </p>
 
@@ -27,6 +27,18 @@
 - **First AI project:** [Document Q&A](systems/doc_qa/README.md) — retrieve evidence, cite answers, and abstain when evidence is missing.
 - **Practical Python:** [Invoice extraction](systems/invoice_extract/README.md) — extract fields and validate totals.
 - **Team evaluation:** [Voice-agent evaluation](systems/voice_eval/README.md) — measure task success, unsafe actions, and latency separately.
+
+## End-to-end local products
+
+Three standalone desks add import, review/evidence, persistence and export workflows:
+
+| Product | Start here | Browser baseline |
+|---|---|---|
+| Local Support Triage Desk | [Setup, CLI and limits](systems/support_triage/README.md) | `make serve SYSTEM=support_triage` |
+| Document-to-JSON Workbench | [Setup, CLI and limits](systems/document_workbench/README.md) | `make serve SYSTEM=document_workbench` |
+| Private Documentation Answer Desk | [Setup, CLI and limits](systems/documentation_desk/README.md) | `make serve SYSTEM=documentation_desk` |
+
+Browser apps run offline deterministic baselines, **not hidden SLM inference**. Optional CLI model modes use an explicitly configured local model; no weights or API keys are required for the baseline. Model proposals require review. See the [acceptance report](docs/PRODUCT_ACCEPTANCE.md) for individually tested workflows, known failures and the boundary between tests and real-model evidence. New pages are prepared locally; the public gallery changes only after an approved deployment.
 
 ## Run a system in 60 seconds
 
@@ -45,7 +57,7 @@ python3 -m systems.doc_qa.evaluate
 python3 -m unittest systems.doc_qa.test_doc_qa -v
 ```
 
-Prefer clicking over terminals? [Explore all 30 browser demos in the live gallery](https://shivamnegi92.github.io/practical-ai-systems/). Each system also has a zero-dependency web app; run one locally with `make serve SYSTEM=doc_qa` (Node 20+).
+Prefer clicking over terminals? [Explore the published browser demos in the live gallery](https://shivamnegi92.github.io/practical-ai-systems/). Each system also has a zero-dependency web app; run one locally with `make serve SYSTEM=doc_qa` (Node 20+).
 
 ## What you can learn here
 
@@ -121,6 +133,9 @@ A compact directory of projects by level. Read a system guide for its focus and 
 | [Image caption QC](systems/caption_qc/README.md) | [5](systems/caption_qc/eval/results.json) |
 | [RAG citation support checker](systems/citation_checker/README.md) | [4](systems/citation_checker/eval/results.json) |
 | [Schema drift detector](systems/schema_drift_detector/README.md) | [2](systems/schema_drift_detector/eval/results.json) |
+| [Private Documentation Answer Desk](systems/documentation_desk/README.md) | [8](systems/documentation_desk/eval/results.json) |
+| [Local Support Triage Desk](systems/support_triage/README.md) | [14](systems/support_triage/eval/results.json) |
+| [Document-to-JSON Workbench](systems/document_workbench/README.md) | [14](systems/document_workbench/eval/results.json) |
 
 ### Advanced
 

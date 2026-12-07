@@ -1,0 +1,7 @@
+[
+  {"id":"SYN-001","subject":"Invoice question","body":"Please check this refund."},
+  {"id":"SYN-002","subject":"Password reset","body":"My account is locked and blocked."},
+  {"id":"SYN-003","subject":"Service outage","body":"Urgent: the service is broken."},
+  {"id":"SYN-004","subject":"Mixed request","body":"Refund and password help please."},
+  {"id":"SYN-005","subject":"Strange request","body":"Can you refill a teleportation device?"}
+]

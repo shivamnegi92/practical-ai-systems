@@ -1,0 +1,10 @@
+[
+  {"question":"How much does the Pro subscription cost?","contains":"$8","abstained":false},
+  {"question":"When do password reset links expire?","contains":"30 minutes","abstained":false},
+  {"question":"What discount do annual subscriptions receive?","contains":"20 percent","abstained":false},
+  {"question":"Can I teleport documents to Mars?","contains":"","abstained":true},
+  {"question":"Does a student discount exist?","contains":"","abstained":true},
+  {"question":"the and a","contains":"","abstained":true},
+  {"question":"What is the subscription cancellation policy?","contains":"","abstained":true},
+  {"question":"How many minutes until password reset links expire?","contains":"30 minutes","abstained":false}
+]

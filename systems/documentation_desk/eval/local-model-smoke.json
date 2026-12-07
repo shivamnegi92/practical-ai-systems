@@ -1,0 +1,15 @@
+{
+  "kind": "development-smoke-not-benchmark",
+  "runtime": "MLX-LM 0.31.1, existing Apple Silicon environment, serial development HTTP bridge",
+  "model": "Meta Llama 3.2 3B Instruct BF16, existing hash-verified Unsloth distribution",
+  "downloads": false,
+  "question": "When do password reset links expire?",
+  "candidate": {"id":"accounts.md#0","text":"Password reset links expire after 30 minutes."},
+  "observed_selection": "accounts.md#0",
+  "observed_answer": "Password reset links expire after 30 minutes.",
+  "abstained": false,
+  "first_successful_bridge_observation_seconds": 0.758,
+  "roundtrip_checked": "Python -> TypeScript -> Python, preserving evidence and model-selection history",
+  "initial_failure": "Installed upstream mlx_lm.server generation thread failed: There is no Stream(gpu, 2) in current thread. Request timed out and safely abstained; direct main-thread generation and serial bridge subsequently succeeded.",
+  "limitations": "One authored synthetic example, no held-out task-quality or latency benchmark; no browser model inference. Observed time is not a performance guarantee."
+}

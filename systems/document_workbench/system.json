@@ -1,0 +1,7 @@
+{
+  "title": "Document-to-JSON Workbench",
+  "level": "Intermediate",
+  "order": 23,
+  "prerequisites": "Basic Python, TypeScript, and JSON.",
+  "hook": "Extract a fixed invoice schema with source evidence and auditable human corrections."
+}

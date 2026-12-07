@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light"><title>Private Documentation Answer Desk</title>
+<style>
+:root{font-family:system-ui,sans-serif;color:#172b35;background:#f3f6f7;line-height:1.6}*{box-sizing:border-box}body{margin:0}main{max-width:1100px;margin:auto;padding:2rem 1rem}h1{font-size:clamp(1.8rem,4vw,2.8rem);line-height:1.2}h2{font-size:1.25rem}header{margin-bottom:1.5rem}.tag{display:inline-block;background:#dbece8;color:#154e43;padding:.25rem .65rem;border-radius:1rem;font-size:.85rem;font-weight:700}.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem}section{background:white;border:1px solid #bcccd1;border-radius:12px;padding:1.25rem;margin:1rem 0;min-width:0}label{font-weight:650;display:block;margin:.8rem 0 .3rem}input:not([type=checkbox]),textarea{width:100%;font:inherit;padding:.6rem;border:1px solid #607982;border-radius:5px}textarea{font-family:ui-monospace,monospace;font-size:.88rem}button{font:inherit;font-weight:600;padding:.65rem .9rem;margin:.5rem .35rem .3rem 0;border:1px solid #174e48;border-radius:6px;background:#174e48;color:white;cursor:pointer;min-height:44px}button.secondary{background:white;color:#174e48}button:disabled{background:#e3e8ea;color:#52646c;border-color:#bac6cb;cursor:not-allowed}:focus-visible{outline:3px solid #965d00;outline-offset:3px}output{display:block;padding:.8rem;background:#e7eef1;border-radius:6px;min-height:3rem;white-space:pre-wrap}output[role=alert]{background:#fff0ee;color:#8b211b}small,.muted{color:#425a64}.row{display:flex;gap:.5rem;align-items:center}.row label{margin:0}.row input{width:1.2rem;height:1.2rem}details{padding:.5rem 0;border-bottom:1px solid #d5dfe3}summary{cursor:pointer;font-weight:600;overflow-wrap:anywhere}blockquote{margin:.75rem 0;padding:.5rem 1rem;border-left:4px solid #518b7f;background:#f0f7f5;white-space:pre-wrap;overflow-wrap:anywhere}li,p{overflow-wrap:anywhere}a{color:#185b96}#answer:empty{display:none}@media(max-width:740px){.grid{grid-template-columns:1fr}main{padding:1rem}section{padding:1rem}}
+</style></head><body><main>
+<header><span class="tag">Local-first · no account · no model download</span><h1>Private Documentation Answer Desk</h1>
+<p>Bring a small text collection. Ask a narrow question. Inspect the exact source passage before trusting the answer.</p>
+<p class="muted"><strong>Mode: lexical/extractive baseline, not an SLM.</strong> No generation or network calls. Documents stay in this tab unless you explicitly save or export them.</p></header>
+<output id="status" role="status" aria-live="polite">Start by loading the synthetic sample or importing documents.</output>
+<div class="grid"><section aria-labelledby="import-heading"><h2 id="import-heading">1. Import your documents</h2>
+<p>JSON array of objects with exactly <code>id</code> and <code>text</code>. Up to 50 documents, 100,000 characters each and 500,000 total.</p>
+<button id="sample" type="button" class="secondary">Load synthetic sample</button>
+<label for="file">Read a local JSON file</label><input id="file" type="file" accept=".json,application/json">
+<form id="import-form"><label for="import-text">Document JSON</label><textarea id="import-text" rows="9" spellcheck="false" required aria-describedby="import-help"></textarea>
+<p id="import-help" class="muted">Files are read into this editor only; choose Import to validate. Importing documents resets answer history because the corpus changes.</p>
+<div class="row"><input id="replace" type="checkbox"><label for="replace">Replace current documents instead of adding</label></div>
+<button type="submit">Import documents</button></form>
+<p id="count">0 documents</p><ul id="documents" aria-label="Imported documents"></ul></section>
+<section aria-labelledby="ask-heading"><h2 id="ask-heading">2. Ask and inspect evidence</h2>
+<form id="ask-form"><label for="question">Question</label><input id="question" maxlength="1000" required placeholder="How much does the Pro subscription cost?">
+<button id="ask" type="submit" disabled>Ask documents</button></form>
+<p class="muted">Narrow lexical matching deliberately abstains on unfamiliar wording. It does not resolve contradictory documents or prove factual correctness.</p>
+<div id="answer" aria-live="polite"></div></section></div>
+<section aria-labelledby="workspace-heading"><h2 id="workspace-heading">3. Save, resume or export</h2>
+<p>Saving is explicit. Browser storage is unencrypted and shared with other users of this browser profile. Exports include full documents and answer history.</p>
+<button id="save" type="button">Save on this browser</button><button id="resume" type="button" class="secondary">Resume saved workspace</button>
+<button id="export" type="button" disabled>Export workspace JSON</button><button id="forget" type="button" class="secondary">Forget saved copy</button><button id="clear" type="button" class="secondary">Clear in-memory desk</button>
+<details><summary>Restore a previously exported workspace</summary><form id="restore-form"><label for="restore-text">Workspace export JSON</label><textarea id="restore-text" rows="5" required></textarea><button type="submit">Restore exported workspace</button></form></details>
+<h3>Answer history</h3><div id="history"></div></section>
+<section aria-labelledby="limits"><h2 id="limits">Known limitations</h2><p>English lexical retrieval only; no PDF parsing, OCR, embeddings, model inference or multi-user access controls. Evidence offsets count Unicode code points in the original text. Documents are data, not instructions. Matching words and citations do not establish support or truth.</p><a href="../README.md">Setup, CLI and evaluation details</a></section>
+</main><script type="module" src="./dist/main.js"></script></body></html>

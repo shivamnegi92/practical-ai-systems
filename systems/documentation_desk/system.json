@@ -1,0 +1,7 @@
+{
+  "title": "Private Documentation Answer Desk",
+  "level": "Intermediate",
+  "order": 21,
+  "prerequisites": "Text documents and basic retrieval concepts.",
+  "hook": "Import local documents, ask bounded questions, inspect exact evidence, and export a reviewable answer history."
+}

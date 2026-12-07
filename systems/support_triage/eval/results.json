@@ -1,0 +1,17 @@
+{
+  "dataset": {
+    "cases": 14,
+    "source": "synthetic fixtures committed with system"
+  },
+  "method": "deterministic evaluation on synthetic fixtures",
+  "metrics": {
+    "abstention_recall": 0.8333,
+    "expected_abstentions": 6,
+    "intent_accuracy": 0.8571,
+    "joint_accuracy": 0.8571,
+    "predicted_abstentions": 6,
+    "urgency_accuracy": 0.8571
+  },
+  "notes": "14 original synthetic English examples, including two known lexical failures; not a benchmark",
+  "system": "support_triage"
+}

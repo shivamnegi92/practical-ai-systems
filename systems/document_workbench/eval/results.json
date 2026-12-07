@@ -1,0 +1,16 @@
+{
+  "dataset": {
+    "cases": 14,
+    "source": "synthetic fixtures committed with system"
+  },
+  "method": "deterministic evaluation on synthetic fixtures",
+  "metrics": {
+    "evidence_assertions": 78,
+    "evidence_slice_accuracy": 1.0,
+    "field_assertions": 84,
+    "field_exact_match": 1.0,
+    "validation_exact_match": 1.0
+  },
+  "notes": "14 hand-authored synthetic fixed-label invoices, including missing and invalid cases; not real-world accuracy",
+  "system": "document_workbench"
+}

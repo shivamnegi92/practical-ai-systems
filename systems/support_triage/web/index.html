@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Local Support Triage Desk</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<a class="skip" href="#tickets">Skip to ticket queue</a>
+<header><p class="eyebrow">LOCAL WORKSPACE · OFFLINE BY DESIGN</p><h1>Support Triage Desk</h1>
+<p>Sort the queue. Keep the human in charge.</p><span class="badge">Deterministic rules baseline — not an SLM</span></header>
+<main>
+<p id="status" role="status" aria-live="polite">Loading local workspace…</p>
+<p id="error" role="alert" aria-live="assertive"></p>
+<div class="layout">
+<aside aria-label="Import and data controls">
+<section class="panel"><h2>1. Bring your tickets</h2>
+<p>Use synthetic data first. Import adds tickets atomically; any invalid row rejects the whole batch.</p>
+<form id="import-form">
+<label for="ticket-json">Ticket JSON array</label>
+<textarea id="ticket-json" rows="9" spellcheck="false" aria-describedby="format-hint">[{"id":"DEMO-1","subject":"Refund request","body":"Please check my invoice"},{"id":"DEMO-2","subject":"Something odd","body":"The moon is green"}]</textarea>
+<p id="format-hint" class="muted">Exact fields: id, subject, body (strings). 1 MiB/import, 500 total tickets. ID ≤64, subject ≤200, body ≤4000 characters.</p>
+<button type="submit">Import &amp; classify pasted JSON</button>
+<label for="ticket-file">Or import a ticket JSON file</label><input id="ticket-file" type="file" accept=".json,application/json">
+</form></section>
+<section class="panel"><h2>2. Keep your work</h2>
+<p>Autosaved in this browser only. JSON includes the original baseline and full audit; CSV is a safe spreadsheet view.</p>
+<div class="actions"><button id="export-json" type="button">Export JSON backup</button><button id="export-csv" type="button" class="secondary">Export CSV</button></div>
+<label for="backup-file">Restore full JSON backup (replaces workspace)</label><input id="backup-file" type="file" accept=".json,application/json">
+<button id="recovery" type="button" class="secondary">Download raw saved data</button>
+<button id="clear" type="button" class="danger">Clear workspace…</button>
+<p class="muted">No uploads, model calls, analytics or external assets. Local storage and downloads are not encrypted. Export before clearing.</p>
+</section></aside>
+<section aria-labelledby="queue-heading"><div class="queue-header"><h2 id="queue-heading">3. Review the queue</h2><p id="counts" class="badge"></p></div>
+<p>Abstain means “human review needed.” Every correction requires a reason. These are suggestions, never automatic customer actions.</p>
+<div id="tickets" tabindex="-1"></div></section>
+</div>
+<footer><h2>Know the boundary</h2><p>English keyword matching only. Mixed intents, unknown cues and selected negations abstain; unseen language can still be confidently wrong. Urgency has no SLA meaning. Review every ticket. One tab/operator at a time; no sync or authentication.</p></footer>
+</main><script type="module" src="./dist/main.js"></script>
+</body></html>

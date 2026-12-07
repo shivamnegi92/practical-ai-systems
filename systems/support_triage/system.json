@@ -1,0 +1,7 @@
+{
+  "title": "Local Support Triage Desk",
+  "level": "Intermediate",
+  "order": 22,
+  "prerequisites": "Basic Python, JSON, and browser TypeScript.",
+  "hook": "Import, triage, correct and export support tickets locally with an auditable rules baseline."
+}

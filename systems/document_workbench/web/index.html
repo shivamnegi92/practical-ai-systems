@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'">
+<title>Document-to-JSON Workbench</title>
+<style>
+:root { font-family: system-ui, sans-serif; color: #24272c; background: #f5f5f4; line-height: 1.6; }
+* { box-sizing: border-box; } body { margin: 0; } main { max-width: 1120px; margin: auto; padding: 1.5rem; }
+section, article { background: white; border: 1px solid #c9cbd0; border-radius: .5rem; padding: 1.25rem; margin: 1rem 0; }
+h1 { line-height: 1.2; } h2 { font-size: 1.3rem; } h3 { margin-top: 0; }
+label { display: block; font-weight: 600; margin-top: .75rem; } input, textarea { width: 100%; font: inherit; padding: .6rem; border: 1px solid #666; border-radius: .2rem; }
+textarea, pre { font-family: ui-monospace, monospace; } button { font: inherit; padding: .55rem .85rem; border: 1px solid #444; border-radius: .25rem; background: #30343b; color: white; cursor: pointer; margin: .6rem .3rem .3rem 0; }
+button:disabled { opacity: .45; cursor: not-allowed; } :focus-visible { outline: 3px solid #285fb0; outline-offset: 3px; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; } pre, code { white-space: pre-wrap; overflow-wrap: anywhere; } pre { max-height: 24rem; overflow: auto; }
+#message { display: block; min-height: 2.5rem; padding: .6rem; border-left: 4px solid #777; background: #eee; }
+.hint { color: #494d53; font-size: .95rem; } .issue { border-left: 4px solid #934800; }
+@media (max-width: 720px) { .grid { grid-template-columns: 1fr; } main { padding: .75rem; } button { width: 100%; } }
+</style>
+</head>
+<body><main>
+<h1>Document-to-JSON Workbench</h1>
+<p>Fixed invoice schema · deterministic regex baseline · <strong>not an SLM</strong></p>
+<p>Paste or import UTF-8 plain text, inspect exact source evidence, correct fields with a reason, then export. No model, OCR, uploads, or network calls.</p>
+<output id="message" role="status" aria-live="polite">Nothing saved automatically. Review starts in memory.</output>
+<section aria-labelledby="input-heading">
+<h2 id="input-heading">1. Import invoice text</h2>
+<label for="text-file">UTF-8 text file (not PDF or image)</label><input id="text-file" type="file" accept=".txt,text/plain">
+<label for="text">Invoice text</label><textarea id="text" rows="9" aria-describedby="schema-help">Vendor: Example Goods
+Invoice No: INV-1
+Date: 2024-02-29
+Subtotal: $1,000.10
+Tax: 0.20
+Total: 1,000.30</textarea>
+<p id="schema-help" class="hint">One labelled field per line: Vendor, Invoice / Invoice No / Invoice Number, Date (YYYY-MM-DD), Subtotal, Tax, Total. Amounts need two decimals; optional $ and correctly grouped commas. Maximum 200,000 code points.</p>
+<button id="extract" type="button">Extract and start review</button>
+<button id="reset" type="button">Discard in-memory work</button>
+<label for="state-file">Or import previously exported workbench JSON</label><input id="state-file" type="file" accept=".json,application/json">
+</section>
+<section aria-labelledby="review-heading"><h2 id="review-heading" tabindex="-1">2. Review and correct</h2>
+<p>First matching value is selected. Different duplicate values are conflicts until explicitly reviewed. Corrections never replace or invent source evidence. Each Apply button changes only that field.</p>
+<div id="errors" aria-live="polite">Extract an invoice to see validation issues.</div>
+<div id="fields" class="grid"></div>
+<details><summary>Original source (unchanged)</summary><pre id="source"></pre></details>
+<details><summary>Human correction audit</summary><pre id="audit">[]</pre></details>
+</section>
+<section aria-labelledby="export-heading"><h2 id="export-heading">3. Export or explicitly save</h2>
+<p>JSON includes original text, evidence, provenance, validation errors and all edits. CSV contains current fields only, with formula-prefix escaping. Unresolved issues remain visible; exporting does not mean approval.</p>
+<button id="export-json" type="button" disabled>Download complete JSON</button><button id="export-csv" type="button" disabled>Download safe CSV</button>
+<p class="hint">Optional local save stores the full sensitive document in this browser profile, unencrypted. Resume is never automatic. Closing this tab discards unsaved work. Save again after edits to replace the saved snapshot.</p>
+<button id="save" type="button" disabled>Save locally on this device</button><button id="resume" type="button">Resume local snapshot</button><button id="clear-saved" type="button">Delete local snapshot</button>
+</section>
+<section aria-labelledby="limits"><h2 id="limits">Known limitations</h2><p>This narrow baseline only recognizes the displayed English labels. No OCR, PDFs, tables, line items, multiple invoices, currency conversion, arbitrary schemas, or document authenticity checks. A valid sum is not proof that an invoice is correct. Human edits are attributed only as local review, not authenticated identity. Local files and downloads must be deleted separately.</p></section>
+</main><script type="module" src="./dist/main.js"></script></body></html>

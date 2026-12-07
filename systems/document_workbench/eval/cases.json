@@ -1,0 +1,211 @@
+[
+  {
+    "id": "valid-grouped",
+    "text": "Vendor: Example Goods\nInvoice No: INV-1\nDate: 2024-02-29\nSubtotal: $1,000.10\nTax: 0.20\nTotal: 1,000.30\n",
+    "fields": {
+      "vendor": "Example Goods",
+      "invoice_number": "INV-1",
+      "invoice_date": "2024-02-29",
+      "subtotal": "1000.10",
+      "tax": "0.20",
+      "total": "1000.30"
+    },
+    "errors": []
+  },
+  {
+    "id": "unicode-crlf",
+    "text": "Note: \ud83e\uddfe\r\nVendor: Example Goods\r\nInvoice No: INV-1\r\nDate: 2024-02-29\r\nSubtotal: $1,000.10\r\nTax: 0.20\r\nTotal: 1,000.30\r\n",
+    "fields": {
+      "vendor": "Example Goods",
+      "invoice_number": "INV-1",
+      "invoice_date": "2024-02-29",
+      "subtotal": "1000.10",
+      "tax": "0.20",
+      "total": "1000.30"
+    },
+    "errors": []
+  },
+  {
+    "id": "empty",
+    "text": "",
+    "fields": {
+      "vendor": null,
+      "invoice_number": null,
+      "invoice_date": null,
+      "subtotal": null,
+      "tax": null,
+      "total": null
+    },
+    "errors": [
+      "missing:vendor",
+      "missing:invoice_number",
+      "missing:invoice_date",
+      "missing:subtotal",
+      "missing:tax",
+      "missing:total"
+    ]
+  },
+  {
+    "id": "missing-vendor",
+    "text": "Invoice No: INV-1\nDate: 2024-02-29\nSubtotal: $1,000.10\nTax: 0.20\nTotal: 1,000.30\n",
+    "fields": {
+      "vendor": null,
+      "invoice_number": "INV-1",
+      "invoice_date": "2024-02-29",
+      "subtotal": "1000.10",
+      "tax": "0.20",
+      "total": "1000.30"
+    },
+    "errors": [
+      "missing:vendor"
+    ]
+  },
+  {
+    "id": "invalid-leap-day",
+    "text": "Vendor: Example Goods\nInvoice No: INV-1\nDate: 2023-02-29\nSubtotal: $1,000.10\nTax: 0.20\nTotal: 1,000.30\n",
+    "fields": {
+      "vendor": "Example Goods",
+      "invoice_number": "INV-1",
+      "invoice_date": "2023-02-29",
+      "subtotal": "1000.10",
+      "tax": "0.20",
+      "total": "1000.30"
+    },
+    "errors": [
+      "invalid:invoice_date"
+    ]
+  },
+  {
+    "id": "bad-grouping",
+    "text": "Vendor: Example Goods\nInvoice No: INV-1\nDate: 2024-02-29\nSubtotal: $1,000.10\nTax: 0.20\nTotal: 1,00.30\n",
+    "fields": {
+      "vendor": "Example Goods",
+      "invoice_number": "INV-1",
+      "invoice_date": "2024-02-29",
+      "subtotal": "1000.10",
+      "tax": "0.20",
+      "total": "1,00.30"
+    },
+    "errors": [
+      "invalid:total"
+    ]
+  },
+  {
+    "id": "negative",
+    "text": "Vendor: Example Goods\nInvoice No: INV-1\nDate: 2024-02-29\nSubtotal: $1,000.10\nTax: 0.20\nTotal: -1.00\n",
+    "fields": {
+      "vendor": "Example Goods",
+      "invoice_number": "INV-1",
+      "invoice_date": "2024-02-29",
+      "subtotal": "1000.10",
+      "tax": "0.20",
+      "total": "-1.00"
+    },
+    "errors": [
+      "invalid:total"
+    ]
+  },
+  {
+    "id": "extra-precision",
+    "text": "Vendor: Example Goods\nInvoice No: INV-1\nDate: 2024-02-29\nSubtotal: $1,000.10\nTax: 0.20\nTotal: 1000.301\n",
+    "fields": {
+      "vendor": "Example Goods",
+      "invoice_number": "INV-1",
+      "invoice_date": "2024-02-29",
+      "subtotal": "1000.10",
+      "tax": "0.20",
+      "total": "1000.301"
+    },
+    "errors": [
+      "invalid:total"
+    ]
+  },
+  {
+    "id": "mismatched-total",
+    "text": "Vendor: Example Goods\nInvoice No: INV-1\nDate: 2024-02-29\nSubtotal: $1,000.10\nTax: 0.20\nTotal: 1000.31\n",
+    "fields": {
+      "vendor": "Example Goods",
+      "invoice_number": "INV-1",
+      "invoice_date": "2024-02-29",
+      "subtotal": "1000.10",
+      "tax": "0.20",
+      "total": "1000.31"
+    },
+    "errors": [
+      "mismatch:total"
+    ]
+  },
+  {
+    "id": "conflicting-total",
+    "text": "Vendor: Example Goods\nInvoice No: INV-1\nDate: 2024-02-29\nSubtotal: $1,000.10\nTax: 0.20\nTotal: 1,000.30\nTotal: 2.00\n",
+    "fields": {
+      "vendor": "Example Goods",
+      "invoice_number": "INV-1",
+      "invoice_date": "2024-02-29",
+      "subtotal": "1000.10",
+      "tax": "0.20",
+      "total": "1000.30"
+    },
+    "errors": [
+      "conflict:total"
+    ]
+  },
+  {
+    "id": "equal-duplicate",
+    "text": "Vendor: Example Goods\nInvoice No: INV-1\nDate: 2024-02-29\nSubtotal: $1,000.10\nTax: 0.20\nTotal: 1,000.30\nTotal: $1000.30\n",
+    "fields": {
+      "vendor": "Example Goods",
+      "invoice_number": "INV-1",
+      "invoice_date": "2024-02-29",
+      "subtotal": "1000.10",
+      "tax": "0.20",
+      "total": "1000.30"
+    },
+    "errors": []
+  },
+  {
+    "id": "unsupported-label",
+    "text": "Supplier: Example Goods\nInvoice No: INV-1\nDate: 2024-02-29\nSubtotal: $1,000.10\nTax: 0.20\nTotal: 1,000.30\n",
+    "fields": {
+      "vendor": null,
+      "invoice_number": "INV-1",
+      "invoice_date": "2024-02-29",
+      "subtotal": "1000.10",
+      "tax": "0.20",
+      "total": "1000.30"
+    },
+    "errors": [
+      "missing:vendor"
+    ]
+  },
+  {
+    "id": "invalid-april-date",
+    "text": "Vendor: Example Goods\nInvoice No: INV-1\nDate: 2024-04-31\nSubtotal: $1,000.10\nTax: 0.20\nTotal: 1,000.30\n",
+    "fields": {
+      "vendor": "Example Goods",
+      "invoice_number": "INV-1",
+      "invoice_date": "2024-04-31",
+      "subtotal": "1000.10",
+      "tax": "0.20",
+      "total": "1000.30"
+    },
+    "errors": [
+      "invalid:invoice_date"
+    ]
+  },
+  {
+    "id": "money-suffix",
+    "text": "Vendor: Example Goods\nInvoice No: INV-1\nDate: 2024-02-29\nSubtotal: $1,000.10\nTax: 0.20\nTotal: 1000.30 USD\n",
+    "fields": {
+      "vendor": "Example Goods",
+      "invoice_number": "INV-1",
+      "invoice_date": "2024-02-29",
+      "subtotal": "1000.10",
+      "tax": "0.20",
+      "total": "1000.30 USD"
+    },
+    "errors": [
+      "invalid:total"
+    ]
+  }
+]

@@ -1,0 +1,91 @@
+{
+  "kind": "invoice-model-proposal-v1",
+  "status": "proposal",
+  "accepted": false,
+  "provenance": {
+    "engine": "local-openai-compatible-model-proposal",
+    "endpoint": "http://127.0.0.1:8187/v1",
+    "model": "reviewed-local-llama",
+    "offset_unit": "unicode-code-points"
+  },
+  "source": {
+    "name": "sample.txt",
+    "text": "Vendor: Example Goods\nInvoice No: INV-1\nDate: 2024-02-29\nSubtotal: $1,000.10\nTax: 0.20\nTotal: 1,000.30\n"
+  },
+  "fields": {
+    "vendor": {
+      "value": "Example Goods",
+      "evidence": [
+        {
+          "start": 8,
+          "end": 21,
+          "snippet": "Example Goods"
+        }
+      ]
+    },
+    "invoice_number": {
+      "value": "INV-1",
+      "evidence": [
+        {
+          "start": 34,
+          "end": 39,
+          "snippet": "INV-1"
+        }
+      ]
+    },
+    "invoice_date": {
+      "value": "2024-02-29",
+      "evidence": [
+        {
+          "start": 46,
+          "end": 56,
+          "snippet": "2024-02-29"
+        }
+      ]
+    },
+    "subtotal": {
+      "value": "$1,000.10",
+      "evidence": [
+        {
+          "start": 67,
+          "end": 76,
+          "snippet": "$1,000.10"
+        }
+      ]
+    },
+    "tax": {
+      "value": "0.20",
+      "evidence": [
+        {
+          "start": 82,
+          "end": 86,
+          "snippet": "0.20"
+        }
+      ]
+    },
+    "total": {
+      "value": "1,000.30",
+      "evidence": [
+        {
+          "start": 94,
+          "end": 102,
+          "snippet": "1,000.30"
+        }
+      ]
+    }
+  },
+  "errors": [],
+  "review_required": "Never auto-accepted. Inspect source and use explicit human corrections in canonical state.",
+  "model_response": {
+    "choices": [
+      {
+        "message": {
+          "role": "assistant",
+          "content": "{\"vendor\":\"Example Goods\",\"invoice_number\":\"INV-1\",\"invoice_date\":\"2024-02-29\",\"subtotal\":\"$1,000.10\",\"tax\":\"0.20\",\"total\":\"1,000.30\"}"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "model": "reviewed-local-llama"
+  }
+}

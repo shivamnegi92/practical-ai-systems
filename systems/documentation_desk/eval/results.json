@@ -1,0 +1,13 @@
+{
+  "dataset": {
+    "cases": 8,
+    "source": "synthetic fixtures committed with system"
+  },
+  "method": "deterministic evaluation on synthetic fixtures",
+  "metrics": {
+    "source_offset_integrity": 1.0,
+    "workflow_accuracy": 0.875
+  },
+  "notes": "Eight authored synthetic cases, lexical/extractive baseline only; offset integrity is not factual support.",
+  "system": "documentation_desk"
+}
